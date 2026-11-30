@@ -96,3 +96,95 @@ Bultas ekrāna kreisajā un labajā malā pārvietošanai starp vagoniem.
 Inventāra josla ekrāna apakšā.
 Dialoga lodziņš, kas parādās, sarunājoties ar NPC.
 Priekšmetu un objektu mijiedarbības norādes.
+![image](ROBOT.png)
+
+
+
+F. Tehniskais plāns C++
+Izstrādes tehnoloģijas
+Spēle tiks programmēta C++17, neizmantojot gatavu spēļu dzinēju.
+
+Tiks veidota sava vienkāršota 2D spēles sistēma, kas nodrošinās loga izveidi, grafikas attēlošanu, peles un tastatūras ievadi, animācijas un spēles loģiku.
+
+Grafikas attēlošanai un loga pārvaldībai tiks izmantotas operētājsistēmas vai zema līmeņa grafikas saskarnes. To precīza izvēle būs atkarīga no izstrādes datora un operētājsistēmas.
+
+Mākslīgais intelekts tiks izmantots kā palīgs koda izstrādē, kļūdu meklēšanā un spēles mehāniku plānošanā.
+
+Plānotie mainīgie
+
+Mainīgais	Datu tips	Uzdevums
+playerX	float	Robota horizontālā pozīcija
+playerSpeed	float	Robota pārvietošanās ātrums
+currentRoom	int	Pašreizējā vagona numurs
+inventory	vector	Spēlētāja savāktie priekšmeti
+doorUnlocked	bool	Norāda, vai konkrētās durvis ir atbloķētas
+dialogueActive	bool	Norāda, vai pašlaik tiek rādīts dialogs
+Plānotā programmas struktūra
+main.cpp — programmas sākums un galvenais spēles cikls.
+Renderer.cpp — grafikas un objektu attēlošana.
+Input.cpp — tastatūras un peles vadība.
+Character.cpp — robota kustība un animācijas.
+Room.cpp — vagonu un to objektu pārvaldība.
+Inventory.cpp — priekšmetu savākšana un izmantošana.
+Puzzle.cpp — mīklu loģika.
+Dialogue.cpp — NPC sarunas.
+
+G. Minimālā spēlējamā versija (MVP) un darba plāns
+MVP funkcijas
+Pirmajā spēlējamajā versijā būs:
+
+Darbojošs spēles logs un 2D grafikas attēlošana.
+Viens kontrolējams robots ar staigāšanas animāciju.
+Vismaz trīs savienoti vilciena vagoni.
+Interaktīvi objekti un inventāra sistēma.
+Vismaz divas atrisināmas mīklas un viena NPC saruna.
+Sasniedzams spēles beigu punkts, kur robots aptur vilcienu.
+Izstrādes posmi
+1. posms — Spēles pamati
+
+Izveidot savu C++ spēles logu un galveno ciklu.
+Izveidot 2D grafikas attēlošanu.
+Ieviest peles un tastatūras ievadi.
+Izveidot robota pārvietošanos.
+Rezultāts: darbojas viens vagons ar kontrolējamu robotu.
+
+2. posms — Izpēte un mijiedarbība
+
+Izveidot vairākus vilciena vagonus.
+Ieviest pārvietošanos starp vagoniem.
+Izveidot interaktīvus objektus.
+Ieviest inventāru un priekšmetu izmantošanu.
+Izveidot pirmās mīklas.
+Rezultāts: spēlētājs var izpētīt vairākus vagonus un risināt mīklas.
+
+3. posms — Dialogi un spēles pabeigšana
+
+Pievienot NPC robotus un dialogus.
+Pievienot pārējās mīklas.
+Izveidot vilciena vadības telpu.
+Ieviest spēles beigu nosacījumu.
+Pārbaudīt spēli un izlabot kļūdas.
+
+H. Pārbaudes plāns
+Situācija	Spēlētāja darbība	Sagaidāmais rezultāts
+Robots atrodas vagona vidū	Noklikšķina uz brīvas vietas citā pozīcijā	Robots noiet līdz izvēlētajai vietai
+Ekrānā ir interaktīvs objekts	Noklikšķina uz objekta	Robots pieiet pie objekta un veic mijiedarbību
+Spēlētājs atrod savācamu priekšmetu	Noklikšķina uz priekšmeta	Priekšmets tiek pievienots inventāram
+Spēlētājam ir nepieciešamais priekšmets	Izvēlas priekšmetu inventārā un noklikšķina uz atbilstošā objekta	Priekšmets tiek izmantots un mīkla tiek atrisināta
+Vagonā atrodas NPC robots	Noklikšķina uz NPC	Sākas dialogs un parādās dialoga teksts
+Spēlētājs vēlas pāriet uz citu vagonu	Noklikšķina uz navigācijas bultas	Tiek atvērts blakus esošais vagons
+Spēlētājs atrisina pēdējo mīklu	Noklikšķina uz vilciena vadības paneļa	Tiek aktivizēta spēles beigu secība
+
+I. Avoti
+
+Spēles izstrādē un dizainā izmantotie iedvesmas un tehniskie avoti:
+
+Iedvesmas spēles
+Machinarium — Amanita Design — point-and-click vadība, priekšmetu izmantošana un loģiskās mīklas.
+Little Nightmares — atmosfēra, vides dizains un vizuālā stāstniecība.
+Rusty Lake — noslēpumainas mīklas un mijiedarbība ar apkārtējo vidi.
+Samorost 3 — Amanita Design — neparasti tēli un radošas vides mīklas.
+Cyberpunk 2077 — futūristiska vide un tehnoloģiju dizains.
+Tehniskie avoti
+C++ dokumentācija — C++ programmēšanas valodas dokumentācija.
+GitHub Markdown dokumentācija — README faila noformēšana.
