@@ -1,190 +1,215 @@
-# my-game
-[Spēles nosaukums]
+# [Spēles nosaukums]
 
-Autors: Ernests Timurs Jegorovs
-Klase: 11.6.
-Programmēšanas valoda: C++
-Žanrs: 2D Point-and-Click Adventure
+> **2D point-and-click piedzīvojums** par robotu, kurš iesprūdis vecā, futūristiskā vilcienā.
 
-A. Spēles ideja
-Koncepts
+| Informācija | Detaļas |
+|---|---|
+| **Autors** | Ernests Timurs Jegorovs |
+| **Klase** | 11.6. |
+| **Programmēšanas valoda** | C++17 |
+| **Žanrs** | 2D point-and-click piedzīvojums |
 
- Galvenais tels robots cenšas izbegt no vilciena, kura iestredzis, lai izbegtu no ta viņam vajag pildit puzles sameklet vilciena kabinas priekšmetus, runat ar citiem vilcinā iestregusiem robotiem aks par pakalpojumu var iedot prieksmetu, kas palidz progreset beiags robtotam vajag 
+---
 
-Iedvesmas avoti
-machinarium — (https://amanita-design.net/games/machinarium.html) — Sples atmosfēra, industriālisma stils, Point-and-Click kustība.
-CyberPunk 2077 —(https://www.cyberpunk.net/pl/en/) — Speles stils, robotu dizains.
-Little Nightmares —(https://en.wikipedia.org/wiki/Little_Nightmares) — Speles creepy atmosfera, istabu maiņu.
+## Saturs
 
-Speles pasaule 
+- [Spēles ideja](#-spēles-ideja)
+- [Mērķis un noteikumi](#-mērķis-un-noteikumi)
+- [Vadība](#-vadība)
+- [Objekti un mehānikas](#-objekti-un-mehānikas)
+- [Ekrāna makets](#-ekrāna-makets)
+- [Tehniskais plāns](#-tehniskais-plāns)
+- [MVP un darba plāns](#-mvp-un-darba-plāns)
+- [Pārbaudes plāns](#-pārbaudes-plāns)
+- [Avoti](#-avoti)
 
-Spēles darbība notiek lielā, vecā, futūristiskā vilcienā, kas sastāv no vairākiem savstarpēji savienotiem vagoniem.
-Plānotās atrašanās vietas:
+## 💡 Spēles ideja
 
-Pasažieru vagons — sākuma vieta, kur robots pamostas.
-Restorana vagons — pilns ar kastēm, slēptiem priekšmetiem un mehānismiem.
-Bagažas vagons — tajā atrodas cits roboti, ar kuriem iespējams sarunāties.
-Tehniskais vagons — dažādas ierīces, vadi, slēdži un bojātas iekārtas.
-Vadības vagons — pēdējā atrašanās vieta, kur atrodas vilciena vadības sistēma.
+### Koncepts
 
-B. Spēles mērķis un noteikumi
-Galvenais mērķis
+Galvenais tēls ir robots, kurš iesprūdis vecā vilcienā un cenšas no tā izkļūt. Lai sasniegtu mērķi, spēlētājam jāizpēta vagoni, jāatrod un jāizmanto priekšmeti, jāatrisina mīklas un jāsarunājas ar citiem vilcienā iesprūdušajiem robotiem.
 
-Spēlētāja galvenais uzdevums ir nokļūt līdz vilciena lokomotīvei un apturēt vilcienu, pirms tas sasniedz nezināmu galamērķi.
+### Iedvesmas avoti
 
-Lai to izdarītu, spēlētājam ir jāizpēta vagoni, jāatrod nepieciešamie priekšmeti, jāatrisina mehāniskas un loģiskas mīklas un jāiegūst informācija, un pirekšmeti no citiem vilciena pasažieriem apmaiņā pret palīdzību.
+| Spēle | Iedvesma |
+|---|---|
+| [Machinarium](https://amanita-design.net/games/machinarium.html) | Atmosfēra, industriālais stils, point-and-click vadība un mīklas. |
+| [Cyberpunk 2077](https://www.cyberpunk.net/pl/en/) | Futūristiskais stils un robotu dizains. |
+| [Little Nightmares](https://en.wikipedia.org/wiki/Little_Nightmares) | Baisā atmosfēra un telpu maiņa. |
 
-Spēlei nebūs punktu sistēmas. Progress tiks noteikts pēc atrisinātajām mīklām, iegūtajiem priekšmetiem un atbloķētajiem vagoniem. (Chapters)
-Spēles noteikumi
-Spēlētājs kontrolē galveno tēlu, izmantojot peli.
-Lai pārvietotos, spēlētājam jānoklikšķina uz vēlamās vietas ekrānā.
-Noklikšķinot uz interaktīva objekta, tēls pieiet pie tā un veic attiecīgo darbību.
-Priekšmetus var savākt, apskatīt un izmantot uz citiem objektiem.
-Lai pārvietotos starp vilciena vagoniem, jāizmanto ekrāna malās esošās navigācijas bultas.
-Dažās vietās pārvietošanās būs ierobežota ar aizslēgtām durvīm vai neatrisinātām mīklām.
-Ar noteiktiem NPC var sarunāties, noklikšķinot uz tiem.
-Spēles progress tiek saglabāts, un iepriekšējo vagonu stāvoklis nemainās, spēlētājam tos atstājot.
+### Spēles pasaule
 
- Spēles cikls
-Spēlētājs izpēta pašreizējo vagonu, noklikšķinot uz dažādiem objektiem.
-Atrod priekšmetus, kā arī tos dabon no NPC apmaiņā pret palīdzību.
-Izmanto priekšmetus, lai atrisinātu mīklas un atbloķētu jaunus ceļus.
-Pārvietojas uz citiem vagoniem un vajadzības gadījumā atgriežas iepriekšējos.
-Turpina izpēti, līdz sasniedz spēles galveno mērķi.
+Darbība notiek lielā, vecā, futūristiskā vilcienā, kas sastāv no vairākiem savienotiem vagoniem.
 
-Uzvara: spēlētājs sasniedz lokomotīvi un veiksmīgi aptur vilcienu.
+| Vieta | Apraksts |
+|---|---|
+| **Pasažieru vagons** | Sākuma vieta, kur robots pamostas. |
+| **Restorāna vagons** | Kastes, paslēpti priekšmeti un mehānismi. |
+| **Bagāžas vagons** | Šeit atrodas citi roboti, ar kuriem iespējams sarunāties. |
+| **Tehniskais vagons** | Ierīces, vadi, slēdži un bojātas iekārtas. |
+| **Vadības vagons** | Vilciena vadības sistēma un spēles noslēgums. |
 
-Zaudējums: spēlē nav paredzēta tradicionāla zaudēšanas sistēma. Spēlētājs var mēģināt risināt mīklas tik ilgi, cik nepieciešams.
+## 🎯 Mērķis un noteikumi
 
-C. Vadība	
-Pārvietot tēlu	Kreisais peles klikšķis uz brīvas vietas	Robots aiziet uz izvēlēto vietu
-Mijiedarboties ar objektu	Kreisais peles klikšķis uz objekta	Robots pieiet pie objekta un mijiedarbojas ar to
-Apskatīt objektu	Klikšķis uz objekta	Parādās objekta tuvplāns vai apraksts
-Savākt priekšmetu	Klikšķis uz savācama priekšmeta	Priekšmets tiek ievietots inventārā
-Izmantot priekšmetu	Klikšķis uz inventāra priekšmeta un pēc tam uz objekta	Mēģina izmantot priekšmetu uz izvēlētā objekta
-Runāt ar NPC	Klikšķis uz NPC	izlec dialoga burbulis.
-Pāriet uz nākamo vagonu	Klikšķis uz labās navigācijas bultas	Tiek atvērts nākamais vagons
-Atgriezties iepriekšējā vagonā	Klikšķis uz kreisās navigācijas bultas	Tiek atvērts iepriekšējais vagons
-Atvērt inventāru	Klikšķis uz inventāra ikonas	Parādās savāktie priekšmeti
-Pauze	Esc	Atver pauzes izvēlni
+### Galvenais mērķis
 
+Spēlētājam jānokļūst līdz vilciena lokomotīvei un jāaptur vilciens, pirms tas sasniedz nezināmu galamērķi. Lai to paveiktu, jāizpēta vagoni, jāatrod nepieciešamie priekšmeti, jāatrisina mehāniskas un loģiskas mīklas un jāiegūst informācija no citiem robotiem.
 
-D. Spēles objekti un mehānikas
-Atslēgas	Atbloķē durvis un skapjus	Var savākt un izmantot atbilstošās slēdzenēs
-Mehānismi	Atver ceļus un aktivizē ierīces	Jāremontē vai jāaktivizē pareizā secībā
-Priekšmeti	Palīdz atrisināt mīklas	Var savākt inventārā un izmantot citos vagonos
-NPC roboti	Sniedz informāciju un norādes	Var uzsākt sarunu, kas palīdz progresēt
-Durvis	Savieno vilciena vagonus	Dažas durvis ir aizslēgtas un prasa atrisināt mīklu
-Vadības paneļi	Kontrolē vilciena sistēmas	Jāievada pareiza kombinācija vai jāaktivizē slēdži
+Spēlē nebūs punktu sistēmas. Progress būs atkarīgs no atrisinātajām mīklām, iegūtajiem priekšmetiem un atbloķētajiem vagoniem.
 
-Galvenās spēles mehānikas
-Pārvietošanās: robots staigā pa vidi, un spēlētājs var kontrolēt tā kustību.
-Izpēte: spēlētājs var apskatīt objektus un atklāt slēptus priekšmetus.
-Inventārs: savāktos priekšmetus var izmantot dažādās vietās un vagonos.
-Mīklas: mehāniskas, loģiskas un uz novērošanu balstītas mīklas.
-Dialogi: spēlētājs var interactot ar citiem robotiem un iegūt norādes.
+### Spēles noteikumi
 
+- Spēlētājs kontrolē galveno tēlu ar peli.
+- Lai pārvietotos, spēlētājs noklikšķina uz vēlamās vietas.
+- Noklikšķinot uz interaktīva objekta, robots pieiet pie tā un veic attiecīgo darbību.
+- Priekšmetus var savākt, apskatīt un izmantot uz citiem objektiem.
+- Pārvietošanās starp vagoniem notiek, izmantojot ekrāna malās esošās navigācijas bultas.
+- Dažās vietās pārvietošanos ierobežo aizslēgtas durvis vai neatrisinātas mīklas.
+- Ar noteiktiem NPC var sarunāties, noklikšķinot uz tiem.
+- Spēles progress tiek saglabāts, un iepriekšējo vagonu stāvoklis nemainās, kad spēlētājs tos atstāj.
 
-E. Spēles ekrāna makets
-Spēles skats būs 2D sānskata perspektīvā. Lielāko ekrāna daļu aizņems vagona vide, kurā spēlētājs var pārvietoties.
+### Spēles cikls
+
+1. Izpēti pašreizējo vagonu un apskati objektus.
+2. Atrodi priekšmetus vai iegūsti tos no NPC, palīdzot viņiem.
+3. Izmanto priekšmetus, lai atrisinātu mīklas un atbloķētu jaunus ceļus.
+4. Pārvietojies uz citiem vagoniem un, ja nepieciešams, atgriezies iepriekšējos.
+5. Turpini izpēti, līdz sasniedz spēles galveno mērķi.
+
+| Rezultāts | Nosacījums |
+|---|---|
+| **Uzvara** | Spēlētājs sasniedz lokomotīvi un veiksmīgi aptur vilcienu. |
+| **Zaudējums** | Tradicionāla zaudēšanas nosacījuma nav — spēlētājs var risināt mīklas tik ilgi, cik nepieciešams. |
+
+## 🕹️ Vadība
+
+| Darbība | Vadība | Rezultāts |
+|---|---|---|
+| Pārvietot tēlu | Kreisais klikšķis uz brīvas vietas | Robots aiziet uz izvēlēto vietu. |
+| Mijiedarboties ar objektu | Kreisais klikšķis uz objekta | Robots pieiet pie objekta un mijiedarbojas ar to. |
+| Apskatīt objektu | Klikšķis uz objekta | Parādās objekta tuvplāns vai apraksts. |
+| Savākt priekšmetu | Klikšķis uz savācama priekšmeta | Priekšmets tiek ievietots inventārā. |
+| Izmantot priekšmetu | Klikšķis uz inventāra priekšmeta, pēc tam uz objekta | Mēģina izmantot priekšmetu uz izvēlētā objekta. |
+| Runāt ar NPC | Klikšķis uz NPC | Parādās dialoga burbulis. |
+| Pāriet uz nākamo vagonu | Klikšķis uz labās navigācijas bultas | Tiek atvērts nākamais vagons. |
+| Atgriezties iepriekšējā vagonā | Klikšķis uz kreisās navigācijas bultas | Tiek atvērts iepriekšējais vagons. |
+| Atvērt inventāru | Klikšķis uz inventāra ikonas | Tiek parādīti savāktie priekšmeti. |
+| Pauze | `Esc` | Tiek atvērta pauzes izvēlne. |
+
+## ⚙️ Objekti un mehānikas
+
+### Spēles objekti
+
+| Objekts | Nozīme | Mijiedarbība |
+|---|---|---|
+| **Atslēgas** | Atbloķē durvis un skapjus. | Savāc un izmanto atbilstošajās slēdzenēs. |
+| **Mehānismi** | Atver ceļus un aktivizē ierīces. | Salabo vai aktivizē pareizā secībā. |
+| **Priekšmeti** | Palīdz atrisināt mīklas. | Savāc inventārā un izmanto dažādos vagonos. |
+| **NPC roboti** | Sniedz informāciju un norādes. | Sāc sarunu, lai iegūtu informāciju un virzītos uz priekšu. |
+| **Durvis** | Savieno vilciena vagonus. | Dažas durvis ir aizslēgtas, un to atvēršanai jāatrisina mīkla. |
+| **Vadības paneļi** | Kontrolē vilciena sistēmas. | Ievadi pareizo kombināciju vai aktivizē slēdžus. |
+
+### Galvenās mehānikas
+
+- **Pārvietošanās:** robots pārvietojas pa vidi, un spēlētājs kontrolē tā kustību.
+- **Izpēte:** spēlētājs apskata objektus un atklāj paslēptus priekšmetus.
+- **Inventārs:** savāktos priekšmetus var izmantot dažādās vietās un vagonos.
+- **Mīklas:** mehāniskas, loģiskas un uz novērošanu balstītas mīklas.
+- **Dialogi:** spēlētājs sarunājas ar citiem robotiem un iegūst norādes.
+
+## 🖼️ Ekrāna makets
+
+Spēles skats būs 2D sānskata perspektīvā. Lielāko ekrāna daļu aizņems vagona vide, kurā spēlētājs varēs pārvietoties.
 
 Plānotie ekrāna elementi:
 
-Robota tēls, kas atrodas uz grīdas un var staigāt.
-Vagons ar mēbelēm, durvīm un interaktīviem objektiem.
-Bultas ekrāna kreisajā un labajā malā pārvietošanai starp vagoniem.
-Inventāra josla ekrāna apakšā.
-Dialoga lodziņš, kas parādās, sarunājoties ar NPC.
-Priekšmetu un objektu mijiedarbības norādes.
-![image](ROBOT.png)
+- Robota tēls, kas pārvietojas pa grīdu.
+- Vagons ar mēbelēm, durvīm un interaktīviem objektiem.
+- Bultas ekrāna kreisajā un labajā malā pārvietošanai starp vagoniem.
+- Inventāra josla ekrāna apakšā.
+- Dialoga lodziņš sarunām ar NPC.
+- Norādes par priekšmetiem un objektu mijiedarbību.
 
+![Robota tēla makets](ROBOT.png)
 
+## 💻 Tehniskais plāns
 
-F. Tehniskais plāns C++
-Izstrādes tehnoloģijas
-Spēle tiks programmēta C++17, neizmantojot gatavu spēļu dzinēju.
+### Izstrādes tehnoloģijas
 
-Tiks veidota sava vienkāršota 2D spēles sistēma, kas nodrošinās loga izveidi, grafikas attēlošanu, peles un tastatūras ievadi, animācijas un spēles loģiku.
+Spēle tiks programmēta **C++17**, neizmantojot gatavu spēļu dzinēju. Tiks veidota vienkāršota 2D spēles sistēma, kas nodrošinās loga izveidi, grafikas attēlošanu, peles un tastatūras ievadi, animācijas un spēles loģiku.
 
 Grafikas attēlošanai un loga pārvaldībai tiks izmantotas operētājsistēmas vai zema līmeņa grafikas saskarnes. To precīza izvēle būs atkarīga no izstrādes datora un operētājsistēmas.
 
 Mākslīgais intelekts tiks izmantots kā palīgs koda izstrādē, kļūdu meklēšanā un spēles mehāniku plānošanā.
 
-Plānotie mainīgie
+### Plānotie mainīgie
 
-Mainīgais	Datu tips	Uzdevums
-playerX	float	Robota horizontālā pozīcija
-playerSpeed	float	Robota pārvietošanās ātrums
-currentRoom	int	Pašreizējā vagona numurs
-inventory	vector	Spēlētāja savāktie priekšmeti
-doorUnlocked	bool	Norāda, vai konkrētās durvis ir atbloķētas
-dialogueActive	bool	Norāda, vai pašlaik tiek rādīts dialogs
-Plānotā programmas struktūra
-main.cpp — programmas sākums un galvenais spēles cikls.
-Renderer.cpp — grafikas un objektu attēlošana.
-Input.cpp — tastatūras un peles vadība.
-Character.cpp — robota kustība un animācijas.
-Room.cpp — vagonu un to objektu pārvaldība.
-Inventory.cpp — priekšmetu savākšana un izmantošana.
-Puzzle.cpp — mīklu loģika.
-Dialogue.cpp — NPC sarunas.
+| Mainīgais | Datu tips | Uzdevums |
+|---|---|---|
+| `playerX` | `float` | Robota horizontālā pozīcija. |
+| `playerSpeed` | `float` | Robota pārvietošanās ātrums. |
+| `currentRoom` | `int` | Pašreizējā vagona numurs. |
+| `inventory` | `vector` | Spēlētāja savāktie priekšmeti. |
+| `doorUnlocked` | `bool` | Norāda, vai konkrētās durvis ir atbloķētas. |
+| `dialogueActive` | `bool` | Norāda, vai pašlaik tiek rādīts dialogs. |
 
-G. Minimālā spēlējamā versija (MVP) un darba plāns
-MVP funkcijas
-Pirmajā spēlējamajā versijā būs:
+### Plānotā programmas struktūra
 
-Darbojošs spēles logs un 2D grafikas attēlošana.
-Viens kontrolējams robots ar staigāšanas animāciju.
-Vismaz trīs savienoti vilciena vagoni.
-Interaktīvi objekti un inventāra sistēma.
-Vismaz divas atrisināmas mīklas un viena NPC saruna.
-Sasniedzams spēles beigu punkts, kur robots aptur vilcienu.
-Izstrādes posmi
-1. posms — Spēles pamati
+| Fails | Atbildība |
+|---|---|
+| `main.cpp` | Programmas sākums un galvenais spēles cikls. |
+| `Renderer.cpp` | Grafikas un objektu attēlošana. |
+| `Input.cpp` | Tastatūras un peles vadība. |
+| `Character.cpp` | Robota kustība un animācijas. |
+| `Room.cpp` | Vagonu un to objektu pārvaldība. |
+| `Inventory.cpp` | Priekšmetu savākšana un izmantošana. |
+| `Puzzle.cpp` | Mīklu loģika. |
+| `Dialogue.cpp` | NPC sarunas. |
 
-Izveidot savu C++ spēles logu un galveno ciklu.
-Izveidot 2D grafikas attēlošanu.
-Ieviest peles un tastatūras ievadi.
-Izveidot robota pārvietošanos.
-Rezultāts: darbojas viens vagons ar kontrolējamu robotu.
+## 🚀 MVP un darba plāns
 
-2. posms — Izpēte un mijiedarbība
+### Minimālās spēlējamās versijas (MVP) funkcijas
 
-Izveidot vairākus vilciena vagonus.
-Ieviest pārvietošanos starp vagoniem.
-Izveidot interaktīvus objektus.
-Ieviest inventāru un priekšmetu izmantošanu.
-Izveidot pirmās mīklas.
-Rezultāts: spēlētājs var izpētīt vairākus vagonus un risināt mīklas.
+Pirmajā spēlējamajā versijā paredzēts:
 
-3. posms — Dialogi un spēles pabeigšana
+- Darbojošs spēles logs un 2D grafikas attēlošana.
+- Viens kontrolējams robots ar staigāšanas animāciju.
+- Vismaz trīs savienoti vilciena vagoni.
+- Interaktīvi objekti un inventāra sistēma.
+- Vismaz divas atrisināmas mīklas un viena NPC saruna.
+- Sasniedzams spēles beigu punkts, kur robots aptur vilcienu.
 
-Pievienot NPC robotus un dialogus.
-Pievienot pārējās mīklas.
-Izveidot vilciena vadības telpu.
-Ieviest spēles beigu nosacījumu.
-Pārbaudīt spēli un izlabot kļūdas.
+### Izstrādes posmi
 
-H. Pārbaudes plāns
-Situācija	Spēlētāja darbība	Sagaidāmais rezultāts
-Robots atrodas vagona vidū	Noklikšķina uz brīvas vietas citā pozīcijā	Robots noiet līdz izvēlētajai vietai
-Ekrānā ir interaktīvs objekts	Noklikšķina uz objekta	Robots pieiet pie objekta un veic mijiedarbību
-Spēlētājs atrod savācamu priekšmetu	Noklikšķina uz priekšmeta	Priekšmets tiek pievienots inventāram
-Spēlētājam ir nepieciešamais priekšmets	Izvēlas priekšmetu inventārā un noklikšķina uz atbilstošā objekta	Priekšmets tiek izmantots un mīkla tiek atrisināta
-Vagonā atrodas NPC robots	Noklikšķina uz NPC	Sākas dialogs un parādās dialoga teksts
-Spēlētājs vēlas pāriet uz citu vagonu	Noklikšķina uz navigācijas bultas	Tiek atvērts blakus esošais vagons
-Spēlētājs atrisina pēdējo mīklu	Noklikšķina uz vilciena vadības paneļa	Tiek aktivizēta spēles beigu secība
+| Posms | Darbi | Rezultāts |
+|---|---|---|
+| **1. Spēles pamati** | Izveidot C++ spēles logu un galveno ciklu, 2D grafikas attēlošanu, peles un tastatūras ievadi un robota pārvietošanos. | Darbojas viens vagons ar kontrolējamu robotu. |
+| **2. Izpēte un mijiedarbība** | Izveidot vairākus vagonus, pārvietošanos starp tiem, interaktīvus objektus, inventāru, priekšmetu izmantošanu un pirmās mīklas. | Spēlētājs var izpētīt vairākus vagonus un risināt mīklas. |
+| **3. Dialogi un spēles pabeigšana** | Pievienot NPC un dialogus, pārējās mīklas, vilciena vadības telpu un spēles beigu nosacījumu; pārbaudīt spēli un izlabot kļūdas. | Spēle ir pabeidzama un pārbaudīta. |
 
-I. Avoti
+## ✅ Pārbaudes plāns
 
-Spēles izstrādē un dizainā izmantotie iedvesmas un tehniskie avoti:
+| Situācija | Spēlētāja darbība | Sagaidāmais rezultāts |
+|---|---|---|
+| Robots atrodas vagona vidū. | Noklikšķina uz citas brīvas vietas. | Robots noiet līdz izvēlētajai vietai. |
+| Ekrānā ir interaktīvs objekts. | Noklikšķina uz objekta. | Robots pieiet pie objekta un mijiedarbojas ar to. |
+| Spēlētājs atrod savācamu priekšmetu. | Noklikšķina uz priekšmeta. | Priekšmets tiek pievienots inventāram. |
+| Spēlētājam ir nepieciešamais priekšmets. | Izvēlas priekšmetu inventārā un noklikšķina uz atbilstošā objekta. | Priekšmets tiek izmantots, un mīkla tiek atrisināta. |
+| Vagonā atrodas NPC robots. | Noklikšķina uz NPC. | Sākas dialogs, un parādās dialoga teksts. |
+| Spēlētājs vēlas pāriet uz citu vagonu. | Noklikšķina uz navigācijas bultas. | Tiek atvērts blakus esošais vagons. |
+| Spēlētājs atrisina pēdējo mīklu. | Noklikšķina uz vilciena vadības paneļa. | Tiek aktivizēta spēles beigu secība. |
 
-Iedvesmas spēles
-Machinarium — Amanita Design — point-and-click vadība, priekšmetu izmantošana un loģiskās mīklas.
-Little Nightmares — atmosfēra, vides dizains un vizuālā stāstniecība.
-Rusty Lake — noslēpumainas mīklas un mijiedarbība ar apkārtējo vidi.
-Samorost 3 — Amanita Design — neparasti tēli un radošas vides mīklas.
-Cyberpunk 2077 — futūristiska vide un tehnoloģiju dizains.
-Tehniskie avoti
-C++ dokumentācija — C++ programmēšanas valodas dokumentācija.
-GitHub Markdown dokumentācija — README faila noformēšana.
+## 📚 Avoti
+
+### Iedvesmas spēles
+
+- [Machinarium — Amanita Design](https://amanita-design.net/games/machinarium.html) — point-and-click vadība, priekšmetu izmantošana un loģiskās mīklas.
+- [Little Nightmares](https://en.wikipedia.org/wiki/Little_Nightmares) — atmosfēra, vides dizains un vizuālā stāstniecība.
+- **Rusty Lake** — noslēpumainas mīklas un mijiedarbība ar apkārtējo vidi.
+- **Samorost 3 — Amanita Design** — neparasti tēli un radošas vides mīklas.
+- [Cyberpunk 2077](https://www.cyberpunk.net/pl/en/) — futūristiska vide un tehnoloģiju dizains.
+
+### Tehniskie avoti
+
+- C++ dokumentācija — C++ programmēšanas valodas dokumentācija.
+- GitHub Markdown dokumentācija — README faila noformēšana.
