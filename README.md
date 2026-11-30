@@ -13,17 +13,17 @@
 
 ## Saturs
 
-- [Spēles ideja](#-spēles-ideja)
-- [Mērķis un noteikumi](#-mērķis-un-noteikumi)
-- [Vadība](#-vadība)
-- [Objekti un mehānikas](#-objekti-un-mehānikas)
-- [Ekrāna makets](#-ekrāna-makets)
-- [Tehniskais plāns](#-tehniskais-plāns)
-- [MVP un darba plāns](#-mvp-un-darba-plāns)
-- [Pārbaudes plāns](#-pārbaudes-plāns)
-- [Avoti](#-avoti)
+- [A. Spēles ideja](#a-spēles-ideja)
+- [B. Spēles mērķis un noteikumi](#b-spēles-mērķis-un-noteikumi)
+- [C. Vadība](#c-vadība)
+- [D. Spēles objekti un mehānikas](#d-spēles-objekti-un-mehānikas)
+- [E. Spēles ekrāna makets](#e-spēles-ekrāna-makets)
+- [F. Tehniskais plāns C++](#f-tehniskais-plāns-c)
+- [G. MVP un darba plāns](#g-mvp-un-darba-plāns)
+- [H. Pārbaudes plāns](#h-pārbaudes-plāns)
+- [I. Avoti](#i-avoti)
 
-## 💡 Spēles ideja
+## A. Spēles ideja
 
 ### Koncepts
 
@@ -49,7 +49,7 @@ Darbība notiek lielā, vecā, futūristiskā vilcienā, kas sastāv no vairāki
 | **Tehniskais vagons** | Ierīces, vadi, slēdži un bojātas iekārtas. |
 | **Vadības vagons** | Vilciena vadības sistēma un spēles noslēgums. |
 
-## 🎯 Mērķis un noteikumi
+## B. Spēles mērķis un noteikumi
 
 ### Galvenais mērķis
 
@@ -81,7 +81,7 @@ Spēlē nebūs punktu sistēmas. Progress būs atkarīgs no atrisinātajām mīk
 | **Uzvara** | Spēlētājs sasniedz lokomotīvi un veiksmīgi aptur vilcienu. |
 | **Zaudējums** | Tradicionāla zaudēšanas nosacījuma nav — spēlētājs var risināt mīklas tik ilgi, cik nepieciešams. |
 
-## 🕹️ Vadība
+## C. Vadība
 
 | Darbība | Vadība | Rezultāts |
 |---|---|---|
@@ -96,7 +96,7 @@ Spēlē nebūs punktu sistēmas. Progress būs atkarīgs no atrisinātajām mīk
 | Atvērt inventāru | Klikšķis uz inventāra ikonas | Tiek parādīti savāktie priekšmeti. |
 | Pauze | `Esc` | Tiek atvērta pauzes izvēlne. |
 
-## ⚙️ Objekti un mehānikas
+## D. Spēles objekti un mehānikas
 
 ### Spēles objekti
 
@@ -117,7 +117,7 @@ Spēlē nebūs punktu sistēmas. Progress būs atkarīgs no atrisinātajām mīk
 - **Mīklas:** mehāniskas, loģiskas un uz novērošanu balstītas mīklas.
 - **Dialogi:** spēlētājs sarunājas ar citiem robotiem un iegūst norādes.
 
-## 🖼️ Ekrāna makets
+## E. Spēles ekrāna makets
 
 Spēles skats būs 2D sānskata perspektīvā. Lielāko ekrāna daļu aizņems vagona vide, kurā spēlētājs varēs pārvietoties.
 
@@ -132,7 +132,7 @@ Plānotie ekrāna elementi:
 
 ![Robota tēla makets](ROBOT.png)
 
-## 💻 Tehniskais plāns
+## F. Tehniskais plāns C++
 
 ### Izstrādes tehnoloģijas
 
@@ -166,9 +166,9 @@ Mākslīgais intelekts tiks izmantots kā palīgs koda izstrādē, kļūdu mekl�
 | `Puzzle.cpp` | Mīklu loģika. |
 | `Dialogue.cpp` | NPC sarunas. |
 
-## 🚀 MVP un darba plāns
+## G. Minimālā spēlējamā versija (MVP) un darba plāns
 
-### Minimālās spēlējamās versijas (MVP) funkcijas
+### MVP funkcijas
 
 Pirmajā spēlējamajā versijā paredzēts:
 
@@ -187,7 +187,7 @@ Pirmajā spēlējamajā versijā paredzēts:
 | **2. Izpēte un mijiedarbība** | Izveidot vairākus vagonus, pārvietošanos starp tiem, interaktīvus objektus, inventāru, priekšmetu izmantošanu un pirmās mīklas. | Spēlētājs var izpētīt vairākus vagonus un risināt mīklas. |
 | **3. Dialogi un spēles pabeigšana** | Pievienot NPC un dialogus, pārējās mīklas, vilciena vadības telpu un spēles beigu nosacījumu; pārbaudīt spēli un izlabot kļūdas. | Spēle ir pabeidzama un pārbaudīta. |
 
-## ✅ Pārbaudes plāns
+## H. Pārbaudes plāns
 
 | Situācija | Spēlētāja darbība | Sagaidāmais rezultāts |
 |---|---|---|
@@ -199,7 +199,7 @@ Pirmajā spēlējamajā versijā paredzēts:
 | Spēlētājs vēlas pāriet uz citu vagonu. | Noklikšķina uz navigācijas bultas. | Tiek atvērts blakus esošais vagons. |
 | Spēlētājs atrisina pēdējo mīklu. | Noklikšķina uz vilciena vadības paneļa. | Tiek aktivizēta spēles beigu secība. |
 
-## 📚 Avoti
+## I. Avoti
 
 ### Iedvesmas spēles
 
