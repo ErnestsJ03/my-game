@@ -1,4 +1,4 @@
-# [Spēles nosaukums]
+# PASSENGER 0
 
 > **2D point-and-click piedzīvojums** par robotu, kurš iesprūdis vecā, futūristiskā vilcienā.
 
