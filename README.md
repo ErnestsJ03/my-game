@@ -1,4 +1,4 @@
-# PASSENGER 0
+# Tin train
 
 > **2D point-and-click piedzīvojums** par robotu, kurš iesprūdis vecā, futūristiskā vilcienā.
 
