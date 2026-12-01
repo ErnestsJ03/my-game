@@ -1,6 +1,5 @@
 # Tin train
-
-> **2D point-and-click piedzīvojums** par robotu, kurš iesprūdis vecā, futūristiskā vilcienā.
+> **2D point-and-click puzzle game** par robotu, kurš cenšas tikt ārā no vilciena.
 
 | Informācija | Detaļas |
 |---|---|
