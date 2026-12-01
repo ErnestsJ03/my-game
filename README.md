@@ -177,7 +177,7 @@ Pirmajā spēlējamajā versijā paredzēts:
 - Vismaz trīs savienoti vilciena vagoni.
 - Interaktīvi objekti un inventāra sistēma.
 - Vismaz divas atrisināmas mīklas un viena NPC saruna.
-- Sasniedzams spēles beigu punkts, kur robots aptur vilcienu.
+- Sasniedzams spēles beigu pnkts, kur robots aptur vilcienu.
 
 ### Izstrādes posmi
 
@@ -206,7 +206,7 @@ Pirmajā spēlējamajā versijā paredzēts:
 - [Machinarium — Amanita Design](https://amanita-design.net/games/machinarium.html) — point-and-click vadība, priekšmetu izmantošana un loģiskās mīklas.
 - [Little Nightmares](https://en.wikipedia.org/wiki/Little_Nightmares) — atmosfēra, vides dizains un vizuālā stāstniecība.
 - **Rusty Lake** — noslēpumainas mīklas un mijiedarbība ar apkārtējo vidi.
-- **Samorost 3 — Amanita Design** — neparasti tēli un radošas vides mīklas.
+- **Samorost 3 — Amanita Design** — puzles.
 - [Cyberpunk 2077](https://www.cyberpunk.net/pl/en/) — futūristiska vide un tehnoloģiju dizains.
 
 ### Tehniskie avoti
